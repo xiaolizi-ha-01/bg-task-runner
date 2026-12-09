@@ -1,0 +1,246 @@
+{
+  "manifestVersion": 2,
+  "execution": "trusted-worker",
+  "id": "bg-task-runner",
+  "name": "项目后台任务",
+  "version": "0.2.0",
+  "description": "Windows 本机项目免打扰后台命令执行：按项目自动识别命令、底部状态栏快捷触发、快捷键运行、自动滚底日志与看完销毁。",
+  "author": {
+    "name": "LF.Chen",
+    "url": "https://github.com/xiaolizi-ha-01"
+  },
+  "repository": "https://github.com/xiaolizi-ha-01/bg-task-runner",
+  "homepage": "https://github.com/xiaolizi-ha-01/bg-task-runner#readme",
+  "license": "MIT",
+  "engines": {
+    "orca": ">=1.4.291"
+  },
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "capabilities": [
+    {
+      "kind": "workspace:read"
+    },
+    {
+      "kind": "notifications:show"
+    },
+    {
+      "kind": "storage:own"
+    },
+    {
+      "kind": "settings:own"
+    }
+  ],
+  "contributes": {
+    "events": [
+      {
+        "on": "workspace.changed"
+      }
+    ],
+    "statusBarItems": [
+      {
+        "id": "bg-tasks-status",
+        "text": "后台任务",
+        "icon": "terminal",
+        "tone": "neutral",
+        "tooltip": "打开后台任务",
+        "command": "bgTasks.openPanel"
+      },
+      {
+        "id": "bg-bar-1",
+        "icon": "play",
+        "tone": "neutral",
+        "text": "快捷 1",
+        "command": "bgTasks.runBar1"
+      },
+      {
+        "id": "bg-bar-2",
+        "icon": "play",
+        "tone": "neutral",
+        "text": "快捷 2",
+        "command": "bgTasks.runBar2"
+      },
+      {
+        "id": "bg-bar-3",
+        "icon": "play",
+        "tone": "neutral",
+        "text": "快捷 3",
+        "command": "bgTasks.runBar3"
+      },
+      {
+        "id": "bg-bar-4",
+        "icon": "play",
+        "tone": "neutral",
+        "text": "快捷 4",
+        "command": "bgTasks.runBar4"
+      },
+      {
+        "id": "bg-bar-5",
+        "icon": "play",
+        "tone": "neutral",
+        "text": "快捷 5",
+        "command": "bgTasks.runBar5"
+      },
+      {
+        "id": "bg-bar-6",
+        "icon": "play",
+        "tone": "neutral",
+        "text": "快捷 6",
+        "command": "bgTasks.runBar6"
+      },
+      {
+        "id": "bg-bar-7",
+        "icon": "play",
+        "tone": "neutral",
+        "text": "快捷 7",
+        "command": "bgTasks.runBar7"
+      }
+    ],
+    "panels": [
+      {
+        "id": "tasks",
+        "title": "后台任务",
+        "icon": "terminal",
+        "entry": "src/panel.html",
+        "ui": "html",
+        "whenHidden": "close"
+      }
+    ],
+    "commands": [
+      {
+        "id": "bgTasks.runSlot1",
+        "title": "后台运行 1 号命令",
+        "when": "workspace"
+      },
+      {
+        "id": "bgTasks.runSlot2",
+        "title": "后台运行 2 号命令",
+        "when": "workspace"
+      },
+      {
+        "id": "bgTasks.runSlot3",
+        "title": "后台运行 3 号命令",
+        "when": "workspace"
+      },
+      {
+        "id": "bgTasks.rerunLast",
+        "title": "后台重跑上次命令",
+        "when": "workspace"
+      },
+      {
+        "id": "bgTasks.stopCurrent",
+        "title": "停止当前项目的后台任务",
+        "when": "workspace"
+      },
+      {
+        "id": "bgTasks.openPanel",
+        "title": "打开后台任务面板",
+        "when": "global"
+      },
+      {
+        "id": "bgTasks.runBar1",
+        "title": "运行底部快捷命令 1",
+        "when": "workspace"
+      },
+      {
+        "id": "bgTasks.runBar2",
+        "title": "运行底部快捷命令 2",
+        "when": "workspace"
+      },
+      {
+        "id": "bgTasks.runBar3",
+        "title": "运行底部快捷命令 3",
+        "when": "workspace"
+      },
+      {
+        "id": "bgTasks.runBar4",
+        "title": "运行底部快捷命令 4",
+        "when": "workspace"
+      },
+      {
+        "id": "bgTasks.runBar5",
+        "title": "运行底部快捷命令 5",
+        "when": "workspace"
+      },
+      {
+        "id": "bgTasks.runBar6",
+        "title": "运行底部快捷命令 6",
+        "when": "workspace"
+      },
+      {
+        "id": "bgTasks.runBar7",
+        "title": "运行底部快捷命令 7",
+        "when": "workspace"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "bgTasks.runSlot1",
+        "key": "Alt+Shift+1",
+        "when": "workspace"
+      },
+      {
+        "command": "bgTasks.runSlot2",
+        "key": "Alt+Shift+2",
+        "when": "workspace"
+      },
+      {
+        "command": "bgTasks.runSlot3",
+        "key": "Alt+Shift+3",
+        "when": "workspace"
+      },
+      {
+        "command": "bgTasks.rerunLast",
+        "key": "Alt+Shift+R",
+        "when": "workspace"
+      },
+      {
+        "command": "bgTasks.stopCurrent",
+        "key": "Alt+Shift+X",
+        "when": "workspace"
+      },
+      {
+        "command": "bgTasks.openPanel",
+        "key": "Alt+Shift+L",
+        "when": "global"
+      }
+    ],
+    "settings": [
+      {
+        "key": "autoCleanOnPanelClose",
+        "title": "关闭面板时销毁已阅任务",
+        "type": "boolean",
+        "default": false
+      },
+      {
+        "key": "notifyOnSuccess",
+        "title": "任务成功时通知",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "notifyOnFailure",
+        "title": "任务失败时通知",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "maxLogLines",
+        "title": "单个任务保留的日志行数",
+        "type": "integer",
+        "default": 2000,
+        "minimum": 200,
+        "maximum": 10000
+      },
+      {
+        "key": "autoStatusBarCount",
+        "type": "integer",
+        "default": 2,
+        "minimum": 0,
+        "maximum": 7,
+        "title": "未手动固定时自动显示到底部的命令数",
+        "description": "项目尚未手动固定底部按钮时，自动把前几个识别到的命令放到状态栏（0 为不自动显示）"
+      }
+    ]
+  }
+}
